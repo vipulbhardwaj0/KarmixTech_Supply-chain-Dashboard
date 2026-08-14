@@ -1,0 +1,21 @@
+POWER BI DAX MEASURES – SUPPLY CHAIN & OPERATIONS DASHBOARD
+
+Revenue = SUM(SupplyChain[Revenue])
+Profit = SUM(SupplyChain[Profit])
+Profit Margin % = DIVIDE([Profit], [Revenue], 0)
+Units = SUM(SupplyChain[Units])
+On-Time Delivery % = AVERAGE(SupplyChain[On_Time])
+Defect Rate % = AVERAGE(SupplyChain[Defect])
+Stockout Rate % = AVERAGE(SupplyChain[Stockout])
+Compliance Rate % = AVERAGE(SupplyChain[Compliance])
+Average Lead Time = AVERAGE(SupplyChain[Lead_Time_Days])
+Average Order Cycle = AVERAGE(SupplyChain[Order_Cycle_Days])
+
+Revenue Growth % =
+VAR CurrentRevenue = [Revenue]
+VAR PreviousRevenue =
+    CALCULATE([Revenue], DATEADD(SupplyChain[Month], -1, MONTH))
+RETURN DIVIDE(CurrentRevenue - PreviousRevenue, PreviousRevenue, 0)
+
+High Risk Records =
+CALCULATE(COUNTROWS(SupplyChain), SupplyChain[Risk] = "High")
